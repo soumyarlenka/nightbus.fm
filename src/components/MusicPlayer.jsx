@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Pause, SkipBack, SkipForward, AlertTriangle, ListMusic } from 'lucide-react';
 import AlbumArtwork from './AlbumArtwork';
-import { getCurrentSubTrack } from '../data/music';
+import { getCurrentSubTrack, PLAYLIST_INFO } from '../data/music';
 
 export default function MusicPlayer({
   currentTrack,
@@ -10,6 +10,7 @@ export default function MusicPlayer({
   currentTime = 0,
   duration = 0,
   hasError = false,
+  errorMessage = '',
   onSeek,
   onPlayPause,
   onPrev,
@@ -42,7 +43,9 @@ export default function MusicPlayer({
   const displayTitle = activeSong?.title || 'SELECT A TRACK';
   const displayArtist = activeSong?.artist || 'Select a song to start';
   const trackKey = `${currentTrack?.id || 'none'}-${displayTitle}`;
-  const displayDuration = currentTrack?.durationText || formatTime(duration || currentTrack?.durationSec || 0);
+  const effectiveDuration = duration || (typeof currentTrack?.duration === 'number' ? currentTrack.duration : 0);
+  const displayDuration = currentTrack?.durationText || formatTime(effectiveDuration);
+  const fallbackYoutubeUrl = currentTrack?.youtubeUrl || PLAYLIST_INFO.youtubePlaylistUrl;
 
   return (
     <main
@@ -71,7 +74,7 @@ export default function MusicPlayer({
               <AlertTriangle size={14} className="text-red-400 shrink-0 animate-pulse" />
               <div className="flex flex-col min-w-0">
                 <span className="font-mono text-[9.5px] font-bold text-red-400 uppercase tracking-wider truncate">
-                  YOUTUBE MUSIC PLAYBACK UNAVAILABLE
+                  {errorMessage || 'YOUTUBE MUSIC PLAYBACK UNAVAILABLE'}
                 </span>
                 <span className="font-mono text-[8.5px] text-slate-400 truncate">
                   Open this track in YouTube Music
@@ -80,7 +83,7 @@ export default function MusicPlayer({
             </div>
 
             <a
-              href="https://www.youtube.com/watch?v=YnYHfIRjhGE"
+              href={fallbackYoutubeUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="px-2.5 py-1 rounded-[6px] bg-red-950/80 border border-red-500/40 text-red-300 font-mono text-[8.5px] font-bold uppercase tracking-wider hover:bg-red-900/80 transition-colors shrink-0 focus:outline-none"
@@ -95,17 +98,19 @@ export default function MusicPlayer({
           <div
             className="h-full bg-[#F5B800] transition-all duration-200 shadow-[0_0_8px_rgba(245,184,0,0.8)]"
             style={{
-              width: `${Math.min(100, Math.max(0, (currentTime / (duration || currentTrack?.durationSec || 1)) * 100))}%`,
+              width: `${Math.min(100, Math.max(0, effectiveDuration > 0 ? (currentTime / effectiveDuration) * 100 : 0))}%`,
             }}
           />
           <input
             type="range"
             min={0}
-            max={duration || currentTrack?.durationSec || 100}
-            value={currentTime || 0}
+            max={effectiveDuration || 100}
+            value={Math.min(currentTime || 0, effectiveDuration || 100)}
+            disabled={!currentTrack}
             onChange={(e) => onSeek && onSeek(Number(e.target.value))}
-            className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
+            className="absolute inset-0 opacity-0 cursor-pointer disabled:cursor-default w-full h-full"
             title="Seek playback"
+            aria-label="Seek playback"
           />
         </div>
 
@@ -144,7 +149,7 @@ export default function MusicPlayer({
                     >
                       <span
                         className={`w-1.5 h-1.5 sm:w-1 sm:h-1 rounded-full shrink-0 ${
-                          isPlaying ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'
+                          isPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'
                         }`}
                       />
                       <span className="hidden sm:inline">{isPlaying ? 'PLAYING' : 'PAUSED'}</span>

@@ -49,7 +49,6 @@ export default function App() {
   const [isStopsOpen, setIsStopsOpen] = useState(false);
   const [isYouTubePlaylistOpen, setIsYouTubePlaylistOpen] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [activeScene, setActiveScene] = useState(null);
 
   // ─── YOUTUBE PLAYLIST SYSTEM — Central Music State ──────────────────────────
   const {
@@ -103,10 +102,7 @@ export default function App() {
     >
 
       {/* Layer z-0 to z-2: Bus Journey Background Scene */}
-      <BusJourneyScene
-        mousePos={mousePos}
-        onSceneChange={(scene) => setActiveScene(scene)}
-      />
+      <BusJourneyScene mousePos={mousePos} />
 
       {/* Layer z-10: Hindi Hero Title & Subtitle */}
       <HeroTitle />
@@ -162,8 +158,6 @@ export default function App() {
         playlist={playlist}
         currentTrackIndex={currentTrackIndex}
         isPlaying={isPlaying}
-        currentTime={currentTime}
-        onSeek={seek}
         onSelectTrack={(idx) => {
           playTrack(idx);
         }}

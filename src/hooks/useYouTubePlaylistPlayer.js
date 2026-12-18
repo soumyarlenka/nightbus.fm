@@ -29,8 +29,30 @@ export function useYouTubePlaylistPlayer() {
 
   const playerRef = useRef(null);
   const timerRef = useRef(null);
-  const userSelectionRef = useRef(false);
-  const autoEndedRef = useRef(false);
+  const errorTimeoutRef = useRef(null);
+  const pendingTrackRef = useRef(null);
+  const currentTrackIndexRef = useRef(null);
+  const isPlayerReadyRef = useRef(false);
+  const isMutedRef = useRef(isMuted);
+  const volumeRef = useRef(volume);
+  const consecutiveErrorsRef = useRef(0);
+
+  // Keep refs in sync so YouTube event callbacks never read stale closures
+  useEffect(() => {
+    currentTrackIndexRef.current = currentTrackIndex;
+  }, [currentTrackIndex]);
+
+  useEffect(() => {
+    isPlayerReadyRef.current = isPlayerReady;
+  }, [isPlayerReady]);
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
+
+  useEffect(() => {
+    volumeRef.current = volume;
+  }, [volume]);
 
   // Purge legacy storage keys on mount to prevent old track persistence
   useEffect(() => {
@@ -54,166 +76,178 @@ export function useYouTubePlaylistPlayer() {
     }
   }, [isMuted]);
 
-  // Debug logging helper
-  const logDebugInfo = useCallback(() => {
-    if (!playerRef.current) return;
-    try {
-      const vidData = typeof playerRef.current.getVideoData === 'function' ? playerRef.current.getVideoData() : {};
-      const curTime = typeof playerRef.current.getCurrentTime === 'function' ? playerRef.current.getCurrentTime() : 0;
-      const dur = typeof playerRef.current.getDuration === 'function' ? playerRef.current.getDuration() : 0;
-      const state = typeof playerRef.current.getPlayerState === 'function' ? playerRef.current.getPlayerState() : -1;
+  // Central Track Selection Gateway (Explicit User Action or Auto-Advance)
+  const playTrack = useCallback(
+    (index, options = {}) => {
+      if (!playlist.length) return;
+      if (errorTimeoutRef.current) {
+        clearTimeout(errorTimeoutRef.current);
+        errorTimeoutRef.current = null;
+      }
 
-      console.log('Current YouTube video:', vidData);
-      console.log('Current time:', curTime);
-      console.log('Duration:', dur);
-      console.log('Player state:', state);
-    } catch (e) {
-      console.warn('[YouTube Player] Debug log warning:', e);
-    }
-  }, []);
+      if (!options.fromError) {
+        consecutiveErrorsRef.current = 0;
+      }
 
-  // Sync index from active YouTube player ONLY on auto-advance after track ends
-  const syncIndexFromPlayer = useCallback(() => {
-    if (!playerRef.current) return;
-    try {
-      if (typeof playerRef.current.getPlaylistIndex === 'function') {
-        const pIdx = playerRef.current.getPlaylistIndex();
-        if (typeof pIdx === 'number' && pIdx >= 0 && pIdx < TRACKS.length) {
-          setCurrentTrackIndex(pIdx);
-          if (TRACKS[pIdx]?.duration) {
-            setDuration(TRACKS[pIdx].duration);
-          }
+      const targetIndex = ((index % playlist.length) + playlist.length) % playlist.length;
+      const targetTrack = playlist[targetIndex];
+      if (!targetTrack || !targetTrack.videoId) return;
+
+      currentTrackIndexRef.current = targetIndex;
+      setCurrentTime(0);
+      setCurrentTrackIndex(targetIndex);
+      setHasError(false);
+      setErrorMessage('');
+
+      if (typeof targetTrack.duration === 'number' && targetTrack.duration > 0) {
+        setDuration(targetTrack.duration);
+      } else {
+        setDuration(0);
+      }
+
+      if (!isPlayerReadyRef.current || !playerRef.current) {
+        pendingTrackRef.current = targetIndex;
+        return;
+      }
+
+      try {
+        if (typeof playerRef.current.loadVideoById === 'function') {
+          playerRef.current.loadVideoById({
+            videoId: targetTrack.videoId,
+            startSeconds: targetTrack.startTimeSec || 0
+          });
         }
+      } catch (e) {
+        console.warn('[YouTube Player] Error loading video:', e);
       }
-      if (typeof playerRef.current.getDuration === 'function') {
-        const dur = playerRef.current.getDuration();
-        if (dur > 0) setDuration(Math.floor(dur));
-      }
-    } catch (e) {
-      console.warn('[YouTube Player] Sync index warning:', e);
-    }
-  }, []);
-
-  const pendingTrackRef = useRef(null);
+    },
+    [playlist]
+  );
 
   // Initialize YouTube IFrame Player API
   useEffect(() => {
     let isMounted = true;
 
-    loadYouTubeIFrameAPI().then((YT) => {
-      if (!isMounted || (!YT && !window.YT)) return;
+    loadYouTubeIFrameAPI()
+      .then((YT) => {
+        if (!isMounted || (!YT && !window.YT)) return;
 
-      const YTClass = window.YT || YT;
-      const playerHostOrigin = window.location.origin || `${window.location.protocol}//${window.location.host}`;
+        const YTClass = window.YT || YT;
+        const playerHostOrigin = window.location.origin || `${window.location.protocol}//${window.location.host}`;
 
-      const player = new YTClass.Player('deluxe-bus-youtube-player-container', {
-        height: '150',
-        width: '200',
-        videoId: TRACKS[0]?.youtubeId || TRACKS[0]?.id || 'Hfyx0xybClo',
-        host: 'https://www.youtube.com',
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          modestbranding: 1,
-          rel: 0,
-          playsinline: 1,
-          enablejsapi: 1,
-          origin: playerHostOrigin,
-          widget_referrer: playerHostOrigin
-        },
-        events: {
-          onReady: (event) => {
-            if (!isMounted) return;
-            console.log('[YouTube] Player initialized with origin:', playerHostOrigin);
-            playerRef.current = event.target;
-            setIsPlayerReady(true);
-            setHasError(false);
-
-            if (isMuted) {
-              event.target.mute();
-            } else {
-              event.target.unMute();
-              event.target.setVolume(Math.floor(volume * 100));
-            }
-
-            if (pendingTrackRef.current !== null) {
-              const pendingIdx = pendingTrackRef.current;
-              pendingTrackRef.current = null;
-              const target = playlist[pendingIdx];
-              if (target?.videoId && typeof event.target.loadVideoById === 'function') {
-                console.log('[YouTube] Loading video:', target.videoId);
-                console.log('[YouTube] Track:', target.title);
-                event.target.loadVideoById({
-                  videoId: target.videoId,
-                  startSeconds: target.startTimeSec || 0
-                });
-              }
-            }
+        const player = new YTClass.Player('deluxe-bus-youtube-player-container', {
+          height: '150',
+          width: '200',
+          videoId: playlist[0]?.videoId || playlist[0]?.id || 'MayiMDBdtI0',
+          host: 'https://www.youtube.com',
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1,
+            enablejsapi: 1,
+            origin: playerHostOrigin,
+            widget_referrer: playerHostOrigin
           },
-          onStateChange: (event) => {
-            if (!isMounted) return;
-            const state = event.data;
-            console.log('[YouTube] Player state:', state);
-
-            // YT.PlayerState.PLAYING = 1
-            if (state === 1) {
-              setIsPlaying(true);
+          events: {
+            onReady: (event) => {
+              if (!isMounted) return;
+              playerRef.current = event.target;
+              isPlayerReadyRef.current = true;
+              setIsPlayerReady(true);
               setHasError(false);
 
-              if (playerRef.current && typeof playerRef.current.getDuration === 'function') {
-                const dur = playerRef.current.getDuration();
-                if (dur > 0) setDuration(Math.floor(dur));
+              if (isMutedRef.current) {
+                event.target.mute();
+              } else {
+                event.target.unMute();
+                event.target.setVolume(Math.floor(volumeRef.current * 100));
               }
 
-              autoEndedRef.current = false;
-              userSelectionRef.current = false;
-            }
-            // YT.PlayerState.PAUSED = 2
-            else if (state === 2) {
-              setIsPlaying(false);
-            }
-            // YT.PlayerState.ENDED = 0
-            else if (state === 0) {
-              setIsPlaying(false);
-              autoEndedRef.current = true;
-            }
-          },
-          onError: (event) => {
-            if (!isMounted) return;
-            const errCode = event.data;
-            console.warn('[YouTube] Player error:', errCode);
+              if (pendingTrackRef.current !== null) {
+                const pendingIdx = pendingTrackRef.current;
+                pendingTrackRef.current = null;
+                playTrack(pendingIdx);
+              }
+            },
+            onStateChange: (event) => {
+              if (!isMounted) return;
+              const state = event.data;
 
-            const activeTrack = playlist[currentTrackIndex] || playlist[0];
-            if (activeTrack) {
-              console.warn('[YouTube] Track unavailable for embedding:', activeTrack.videoId || activeTrack.id);
-            }
+              // YT.PlayerState.PLAYING = 1
+              if (state === 1) {
+                consecutiveErrorsRef.current = 0;
+                setIsPlaying(true);
+                setHasError(false);
+                setErrorMessage('');
 
-            setIsPlaying(false);
-            setHasError(true);
-            setErrorMessage('TRACK UNAVAILABLE FOR EMBEDDING');
-
-            // Error 150 / 101 / 100 means video embedding is restricted by YouTube owner
-            if (errCode === 150 || errCode === 101 || errCode === 100 || errCode === 2) {
-              // Skip once to next track after delay without infinite retry loop
-              setTimeout(() => {
-                const nextIdx = (currentTrackIndex !== null ? currentTrackIndex + 1 : 0) % playlist.length;
-                if (nextIdx !== currentTrackIndex) {
-                  playTrack(nextIdx);
+                if (playerRef.current && typeof playerRef.current.getDuration === 'function') {
+                  const dur = playerRef.current.getDuration();
+                  if (dur > 0) setDuration(Math.floor(dur));
                 }
-              }, 1200);
+              }
+              // YT.PlayerState.PAUSED = 2
+              else if (state === 2) {
+                setIsPlaying(false);
+              }
+              // YT.PlayerState.ENDED = 0 — auto-advance to next track
+              else if (state === 0) {
+                setIsPlaying(false);
+                const cur = currentTrackIndexRef.current;
+                if (playlist.length > 0 && cur !== null) {
+                  playTrack((cur + 1) % playlist.length);
+                }
+              }
+            },
+            onError: (event) => {
+              if (!isMounted) return;
+              const errCode = event.data;
+              const cur = currentTrackIndexRef.current;
+              const activeTrack = cur !== null ? playlist[cur] : playlist[0];
+
+              console.warn('[YouTube] Player error:', errCode, activeTrack?.videoId || activeTrack?.id);
+
+              setIsPlaying(false);
+              setHasError(true);
+              setErrorMessage('TRACK UNAVAILABLE FOR EMBEDDING');
+
+              // Error 150 / 101 / 100 / 2 means video cannot play inside an iframe
+              if (errCode === 150 || errCode === 101 || errCode === 100 || errCode === 2) {
+                consecutiveErrorsRef.current += 1;
+                // Stop retrying once every track in the playlist has failed
+                if (consecutiveErrorsRef.current >= playlist.length) {
+                  setErrorMessage('NO EMBEDDABLE TRACKS AVAILABLE');
+                  return;
+                }
+
+                if (errorTimeoutRef.current) clearTimeout(errorTimeoutRef.current);
+                errorTimeoutRef.current = setTimeout(() => {
+                  if (!isMounted) return;
+                  const latestIdx = currentTrackIndexRef.current;
+                  const nextIdx = ((latestIdx !== null ? latestIdx : 0) + 1) % playlist.length;
+                  playTrack(nextIdx, { fromError: true });
+                }, 1200);
+              }
             }
           }
-        }
-      });
+        });
 
-      playerRef.current = player;
-    });
+        playerRef.current = player;
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        console.warn('[YouTube] Failed to load IFrame API:', err);
+        setHasError(true);
+        setErrorMessage('YOUTUBE PLAYER UNAVAILABLE');
+      });
 
     return () => {
       isMounted = false;
       if (timerRef.current) clearInterval(timerRef.current);
+      if (errorTimeoutRef.current) clearTimeout(errorTimeoutRef.current);
       if (playerRef.current && typeof playerRef.current.destroy === 'function') {
         try {
           playerRef.current.destroy();
@@ -222,8 +256,7 @@ export function useYouTubePlaylistPlayer() {
         }
       }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [playlist, playTrack]);
 
   // Poll YouTube player for live currentTime & duration strictly when playing
   useEffect(() => {
@@ -245,59 +278,14 @@ export function useYouTubePlaylistPlayer() {
     };
   }, [isPlaying]);
 
-  // Central Track Selection Gateway (Explicit User Action - Synchronizes Metadata & Audio)
-  const playTrack = useCallback(
-    (index) => {
-      const targetIndex = (index + playlist.length) % playlist.length;
-      const targetTrack = playlist[targetIndex];
-      if (!targetTrack || !targetTrack.videoId) return;
-
-      console.log('[YouTube] Loading video:', targetTrack.videoId);
-      console.log('[YouTube] Track:', targetTrack.title);
-
-      userSelectionRef.current = true;
-      autoEndedRef.current = false;
-
-      setCurrentTime(0);
-      setCurrentTrackIndex(targetIndex);
-
-      if (targetTrack?.durationSec) {
-        setDuration(targetTrack.durationSec);
-      } else if (targetTrack?.duration) {
-        setDuration(targetTrack.duration);
-      }
-
-      if (!isPlayerReady || !playerRef.current) {
-        pendingTrackRef.current = targetIndex;
-        return;
-      }
-
-      if (playerRef.current) {
-        try {
-          if (typeof playerRef.current.loadVideoById === 'function' && targetTrack?.videoId) {
-            playerRef.current.loadVideoById({
-              videoId: targetTrack.videoId,
-              startSeconds: targetTrack.startTimeSec || 0
-            });
-          }
-        } catch (e) {
-          console.warn('[YouTube Player] Error loading video:', e);
-        }
-      }
-    },
-    [playlist, isPlayerReady]
-  );
-
   // Toggle Play / Pause button with real getPlayerState() synchronization
   const togglePlay = useCallback(() => {
-    // If no track is currently selected, pick track 0 on user click
     if (currentTrackIndex === null) {
       playTrack(0);
       return;
     }
 
-    if (!playerRef.current) {
-      console.warn('[YouTube Player] Player reference not ready');
+    if (!playerRef.current || !isPlayerReadyRef.current) {
       return;
     }
 
@@ -320,7 +308,6 @@ export function useYouTubePlaylistPlayer() {
         if (typeof playerRef.current.playVideo === 'function') {
           playerRef.current.playVideo();
         }
-        setIsPlaying(true);
       }
     } catch (err) {
       console.error('[YouTube Player] Error toggling play state:', err);
@@ -333,9 +320,7 @@ export function useYouTubePlaylistPlayer() {
       playTrack(0);
       return;
     }
-
-    const nextIdx = (currentTrackIndex + 1) % playlist.length;
-    playTrack(nextIdx);
+    playTrack((currentTrackIndex + 1) % playlist.length);
   }, [currentTrackIndex, playlist.length, playTrack]);
 
   // Previous Track in YouTube Playlist
@@ -357,11 +342,12 @@ export function useYouTubePlaylistPlayer() {
 
   // Seek playback in seconds
   const seek = useCallback((seconds) => {
+    if (currentTrackIndex === null) return;
     setCurrentTime(seconds);
     if (playerRef.current && typeof playerRef.current.seekTo === 'function') {
       playerRef.current.seekTo(seconds, true);
     }
-  }, []);
+  }, [currentTrackIndex]);
 
   // Set Volume
   const setVolume = useCallback(

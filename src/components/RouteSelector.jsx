@@ -176,7 +176,15 @@ export default function RouteSelector({
                 </label>
                 <select
                   value={manualOrigin}
-                  onChange={(e) => setManualOrigin(e.target.value)}
+                  onChange={(e) => {
+                    const nextOrigin = e.target.value;
+                    setManualOrigin(nextOrigin);
+                    if (selectedDest === nextOrigin) {
+                      const nextDest = Object.keys(KNOWN_LOCATIONS).find((c) => c !== nextOrigin) || '';
+                      setSelectedDest(nextDest);
+                    }
+                  }}
+                  aria-label="Current city"
                   className={SELECT_STYLES}
                   style={{ backgroundImage: CHEVRON_SVG, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' }}
                 >
@@ -193,6 +201,7 @@ export default function RouteSelector({
                 <select
                   value={selectedDest}
                   onChange={(e) => setSelectedDest(e.target.value)}
+                  aria-label="Destination city"
                   className={SELECT_STYLES}
                   style={{ backgroundImage: CHEVRON_SVG, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' }}
                 >

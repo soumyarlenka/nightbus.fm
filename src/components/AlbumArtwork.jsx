@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Music2 } from 'lucide-react';
 
-export default function AlbumArtwork({ currentTrack, isPlaying }) {
+export default function AlbumArtwork({ currentTrack }) {
   const artKey = currentTrack?.videoId || currentTrack?.id || currentTrack?.title || 'idle-art';
   const [imgError, setImgError] = useState(false);
 

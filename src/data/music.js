@@ -31,94 +31,203 @@ export const RAW_SOURCES = [
   },
   // SOURCE 4 PLAYLIST: https://music.youtube.com/playlist?list=PLeatb7hupNV_AWUl_7ttbsKeCQh8tF5N4
   {
-    videoId: "YOzsab-Vptg",
+    videoId: "K-pX4qwtAxA",
     title: "Chaiyya Chaiyya",
     artist: "Sukhwinder Singh, Sapna Awasthi, A.R. Rahman",
-    duration: "6:35",
-    durationSec: 395,
-    youtubeUrl: "https://www.youtube.com/watch?v=YOzsab-Vptg",
-    artwork: "https://img.youtube.com/vi/YOzsab-Vptg/hqdefault.jpg"
+    duration: "6:47",
+    durationSec: 407,
+    youtubeUrl: "https://www.youtube.com/watch?v=K-pX4qwtAxA",
+    artwork: "https://img.youtube.com/vi/K-pX4qwtAxA/hqdefault.jpg"
   },
   {
-    videoId: "m1aF-D4u3wE",
+    videoId: "mgF6SGtEr6g",
     title: "Dil Chahta Hai",
     artist: "Shankar Mahadevan, Shankar-Ehsaan-Loy",
-    duration: "5:11",
-    durationSec: 311,
-    youtubeUrl: "https://www.youtube.com/watch?v=m1aF-D4u3wE",
-    artwork: "https://img.youtube.com/vi/m1aF-D4u3wE/hqdefault.jpg"
+    duration: "4:29",
+    durationSec: 269,
+    youtubeUrl: "https://www.youtube.com/watch?v=mgF6SGtEr6g",
+    artwork: "https://img.youtube.com/vi/mgF6SGtEr6g/hqdefault.jpg"
   },
   {
-    videoId: "w6XGUhz1500",
+    videoId: "ZsCnrwk_Zrw",
     title: "Pehla Nasha",
     artist: "Udit Narayan, Sadhana Sargam, Jatin-Lalit",
     duration: "4:50",
     durationSec: 290,
-    youtubeUrl: "https://www.youtube.com/watch?v=w6XGUhz1500",
-    artwork: "https://img.youtube.com/vi/w6XGUhz1500/hqdefault.jpg"
+    youtubeUrl: "https://www.youtube.com/watch?v=ZsCnrwk_Zrw",
+    artwork: "https://img.youtube.com/vi/ZsCnrwk_Zrw/hqdefault.jpg"
   },
   {
-    videoId: "cNVxYp3h2vU",
+    videoId: "cNV5hLSa9H8",
     title: "Tujhe Dekha To",
     artist: "Kumar Sanu, Lata Mangeshkar, Jatin-Lalit",
-    duration: "5:02",
-    durationSec: 302,
-    youtubeUrl: "https://www.youtube.com/watch?v=cNVxYp3h2vU",
-    artwork: "https://img.youtube.com/vi/cNVxYp3h2vU/hqdefault.jpg"
-  },
-  {
-    videoId: "U4_yPZ9_3q0",
-    title: "Roja Janeman",
-    artist: "S.P. Balasubrahmanyam, K.S. Chithra, A.R. Rahman",
-    duration: "5:04",
-    durationSec: 304,
-    youtubeUrl: "https://www.youtube.com/watch?v=U4_yPZ9_3q0",
-    artwork: "https://img.youtube.com/vi/U4_yPZ9_3q0/hqdefault.jpg"
-  },
-  {
-    videoId: "vB0S1Xz4yM0",
-    title: "Tanha Tanha Yahan Pe Jeena",
-    artist: "Asha Bhosle, A.R. Rahman",
-    duration: "5:34",
-    durationSec: 334,
-    youtubeUrl: "https://www.youtube.com/watch?v=vB0S1Xz4yM0",
-    artwork: "https://img.youtube.com/vi/vB0S1Xz4yM0/hqdefault.jpg"
-  },
-  {
-    videoId: "01t8C1bN8_M",
-    title: "Mustafa Mustafa",
-    artist: "A.R. Rahman",
-    duration: "6:08",
-    durationSec: 368,
-    youtubeUrl: "https://www.youtube.com/watch?v=01t8C1bN8_M",
-    artwork: "https://img.youtube.com/vi/01t8C1bN8_M/hqdefault.jpg"
-  },
-  {
-    videoId: "v7_20z6yQeE",
-    title: "Urvashi Urvashi",
-    artist: "A.R. Rahman, Suresh Peters, Shahul Hameed",
-    duration: "5:41",
-    durationSec: 341,
-    youtubeUrl: "https://www.youtube.com/watch?v=v7_20z6yQeE",
-    artwork: "https://img.youtube.com/vi/v7_20z6yQeE/hqdefault.jpg"
-  },
-  {
-    videoId: "bJ6k5_0P8zM",
-    title: "Chup Chup Ke",
-    artist: "Alka Yagnik, Sonu Nigam, Vishal-Shekhar",
     duration: "5:14",
     durationSec: 314,
-    youtubeUrl: "https://www.youtube.com/watch?v=bJ6k5_0P8zM",
-    artwork: "https://img.youtube.com/vi/bJ6k5_0P8zM/hqdefault.jpg"
+    youtubeUrl: "https://www.youtube.com/watch?v=cNV5hLSa9H8",
+    artwork: "https://img.youtube.com/vi/cNV5hLSa9H8/hqdefault.jpg"
   },
   {
-    videoId: "0b2pS12M_4A",
+    videoId: "iDQ1qjCevZE",
+    title: "Roja Janeman",
+    artist: "S.P. Balasubrahmanyam, K.S. Chithra, A.R. Rahman",
+    duration: "5:02",
+    durationSec: 302,
+    youtubeUrl: "https://www.youtube.com/watch?v=iDQ1qjCevZE",
+    artwork: "https://img.youtube.com/vi/iDQ1qjCevZE/hqdefault.jpg"
+  },
+  {
+    videoId: "W1GNGlaFKYw",
+    title: "Tanha Tanha Yahan Pe Jeena",
+    artist: "Asha Bhosle, A.R. Rahman",
+    duration: "5:51",
+    durationSec: 351,
+    youtubeUrl: "https://www.youtube.com/watch?v=W1GNGlaFKYw",
+    artwork: "https://img.youtube.com/vi/W1GNGlaFKYw/hqdefault.jpg"
+  },
+  {
+    videoId: "Fhgpf2ikOWY",
+    title: "Mustafa Mustafa",
+    artist: "A.R. Rahman",
+    duration: "6:12",
+    durationSec: 372,
+    youtubeUrl: "https://www.youtube.com/watch?v=Fhgpf2ikOWY",
+    artwork: "https://img.youtube.com/vi/Fhgpf2ikOWY/hqdefault.jpg"
+  },
+  {
+    videoId: "dkedupX73xs",
+    title: "Urvashi Urvashi",
+    artist: "A.R. Rahman, Suresh Peters, Shahul Hameed",
+    duration: "5:27",
+    durationSec: 327,
+    youtubeUrl: "https://www.youtube.com/watch?v=dkedupX73xs",
+    artwork: "https://img.youtube.com/vi/dkedupX73xs/hqdefault.jpg"
+  },
+  {
+    videoId: "0MIr2VrA62Y",
+    title: "Chup Chup Ke",
+    artist: "Sonu Nigam, Mahalaxmi Iyer, Shankar-Ehsaan-Loy",
+    duration: "6:25",
+    durationSec: 385,
+    youtubeUrl: "https://www.youtube.com/watch?v=0MIr2VrA62Y",
+    artwork: "https://img.youtube.com/vi/0MIr2VrA62Y/hqdefault.jpg"
+  },
+  {
+    videoId: "bKZTnnFU9HA",
     title: "Kuch Kuch Hota Hai",
     artist: "Udit Narayan, Alka Yagnik, Jatin-Lalit",
+    duration: "5:09",
+    durationSec: 309,
+    youtubeUrl: "https://www.youtube.com/watch?v=bKZTnnFU9HA",
+    artwork: "https://img.youtube.com/vi/bKZTnnFU9HA/hqdefault.jpg"
+  },
+  // 90s Bollywood Classics (oEmbed-verified)
+  {
+    videoId: "MayiMDBdtI0",
+    title: "Mera Dil Bhi Kitna Pagal Hai",
+    artist: "Kumar Sanu, Alka Yagnik, Nadeem-Shravan",
+    duration: "7:07",
+    durationSec: 427,
+    youtubeUrl: "https://www.youtube.com/watch?v=MayiMDBdtI0",
+    artwork: "https://img.youtube.com/vi/MayiMDBdtI0/hqdefault.jpg"
+  },
+  {
+    videoId: "fTauOK8J-U8",
+    title: "Ek Ladki Ko Dekha To Aisa Laga",
+    artist: "Kumar Sanu, R.D. Burman",
+    duration: "4:27",
+    durationSec: 267,
+    youtubeUrl: "https://www.youtube.com/watch?v=fTauOK8J-U8",
+    artwork: "https://img.youtube.com/vi/fTauOK8J-U8/hqdefault.jpg"
+  },
+  {
+    videoId: "HyKuXycQXkg",
+    title: "Tip Tip Barsa Paani",
+    artist: "Udit Narayan, Alka Yagnik",
+    duration: "5:40",
+    durationSec: 340,
+    youtubeUrl: "https://www.youtube.com/watch?v=HyKuXycQXkg",
+    artwork: "https://img.youtube.com/vi/HyKuXycQXkg/hqdefault.jpg"
+  },
+  {
+    videoId: "RD_FJF3yWfI",
+    title: "Do Dil Mil Rahe Hain",
+    artist: "Kumar Sanu, Nadeem-Shravan",
+    duration: "6:23",
+    durationSec: 383,
+    youtubeUrl: "https://www.youtube.com/watch?v=RD_FJF3yWfI",
+    artwork: "https://img.youtube.com/vi/RD_FJF3yWfI/hqdefault.jpg"
+  },
+  {
+    videoId: "4pNCnlN0fo4",
+    title: "Tu Mile Dil Khile",
+    artist: "Kumar Sanu, Alka Yagnik, M.M. Kreem",
+    duration: "5:36",
+    durationSec: 336,
+    youtubeUrl: "https://www.youtube.com/watch?v=4pNCnlN0fo4",
+    artwork: "https://img.youtube.com/vi/4pNCnlN0fo4/hqdefault.jpg"
+  },
+  {
+    videoId: "kHYYfKAQdHA",
+    title: "Bahon Ke Darmiyan",
+    artist: "Hariharan, Alka Yagnik, Jatin-Lalit",
+    duration: "6:05",
+    durationSec: 365,
+    youtubeUrl: "https://www.youtube.com/watch?v=kHYYfKAQdHA",
+    artwork: "https://img.youtube.com/vi/kHYYfKAQdHA/hqdefault.jpg"
+  },
+  {
+    videoId: "Yqj1_V90KJo",
+    title: "Chura Ke Dil Mera",
+    artist: "Kumar Sanu, Alka Yagnik, Anu Malik",
+    duration: "7:34",
+    durationSec: 454,
+    youtubeUrl: "https://www.youtube.com/watch?v=Yqj1_V90KJo",
+    artwork: "https://img.youtube.com/vi/Yqj1_V90KJo/hqdefault.jpg"
+  },
+  {
+    videoId: "KeyfUuXPOcY",
+    title: "Dheere Dheere Se Meri Zindagi",
+    artist: "Kumar Sanu, Anuradha Paudwal, Nadeem-Shravan",
     duration: "4:56",
     durationSec: 296,
-    youtubeUrl: "https://www.youtube.com/watch?v=0b2pS12M_4A",
-    artwork: "https://img.youtube.com/vi/0b2pS12M_4A/hqdefault.jpg"
+    youtubeUrl: "https://www.youtube.com/watch?v=KeyfUuXPOcY",
+    artwork: "https://img.youtube.com/vi/KeyfUuXPOcY/hqdefault.jpg"
+  },
+  {
+    videoId: "8emVN1Tl3nU",
+    title: "Jaadu Teri Nazar",
+    artist: "Udit Narayan, Shiv-Hari",
+    duration: "4:46",
+    durationSec: 286,
+    youtubeUrl: "https://www.youtube.com/watch?v=8emVN1Tl3nU",
+    artwork: "https://img.youtube.com/vi/8emVN1Tl3nU/hqdefault.jpg"
+  },
+  {
+    videoId: "PdQy3MHSdDU",
+    title: "Pardesi Pardesi",
+    artist: "Kumar Sanu, Alka Yagnik, Nadeem-Shravan",
+    duration: "8:21",
+    durationSec: 501,
+    youtubeUrl: "https://www.youtube.com/watch?v=PdQy3MHSdDU",
+    artwork: "https://img.youtube.com/vi/PdQy3MHSdDU/hqdefault.jpg"
+  },
+  {
+    videoId: "7k5gM4ClRRo",
+    title: "Aankhon Ki Gustakhiyan",
+    artist: "Kumar Sanu, Kavita Krishnamurthy",
+    duration: "4:59",
+    durationSec: 299,
+    youtubeUrl: "https://www.youtube.com/watch?v=7k5gM4ClRRo",
+    artwork: "https://img.youtube.com/vi/7k5gM4ClRRo/hqdefault.jpg"
+  },
+  {
+    videoId: "UCsW7nea7sI",
+    title: "Ae Mere Humsafar",
+    artist: "Vinod Rathod, Alka Yagnik, Anu Malik",
+    duration: "6:42",
+    durationSec: 402,
+    youtubeUrl: "https://www.youtube.com/watch?v=UCsW7nea7sI",
+    artwork: "https://img.youtube.com/vi/UCsW7nea7sI/hqdefault.jpg"
   }
 ];
 

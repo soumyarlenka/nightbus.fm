@@ -66,8 +66,13 @@ const INITIAL_STATE = {
 
 export function useRoute() {
   const [routeState, setRouteState] = useState(INITIAL_STATE);
+  const routeStateRef = useRef(INITIAL_STATE);
   const watchIdRef = useRef(null);
   const lastCoordsRef = useRef(null);
+
+  useEffect(() => {
+    routeStateRef.current = routeState;
+  }, [routeState]);
 
   // ─── Phase 1: Auto-detect location on mount ──────────────────────────────
   useEffect(() => {
@@ -158,24 +163,14 @@ export function useRoute() {
     const destKey = destination.trim().toUpperCase();
     const destInfo = KNOWN_LOCATIONS[destKey];
 
-    // Read current origin
+    // Read latest origin from ref (never rely on setState updater timing in React 19)
+    const latest = routeStateRef.current;
     const coords = lastCoordsRef.current;
-    let originKey = null;
-    let originDisplay = null;
-    let originCountry = null;
-    let originLat = coords?.lat;
-    let originLon = coords?.lon;
-
-    setRouteState((prev) => {
-      originKey = prev.detectedCity || 'BHUBANESWAR';
-      originDisplay = prev.detectedCityDisplay || originKey;
-      originCountry = prev.detectedCountry;
-      if (originLat == null && prev.detectedCoords) {
-        originLat = prev.detectedCoords.lat;
-        originLon = prev.detectedCoords.lon;
-      }
-      return prev;
-    });
+    const originKey = latest.detectedCity || 'BHUBANESWAR';
+    const originDisplay = latest.detectedCityDisplay || originKey;
+    const originCountry = latest.detectedCountry;
+    const originLat = coords?.lat ?? latest.detectedCoords?.lat ?? null;
+    const originLon = coords?.lon ?? latest.detectedCoords?.lon ?? null;
 
     const cleanOriginKey = (originKey || '').trim().toUpperCase();
 
@@ -331,7 +326,11 @@ export function useRoute() {
   }, []);
 
   const jumpToStop = useCallback((idx) => {
-    setRouteState((prev) => ({ ...prev, activeStopIndex: idx }));
+    setRouteState((prev) => {
+      if (!prev.stops.length) return prev;
+      const clamped = Math.max(0, Math.min(prev.stops.length - 1, idx));
+      return { ...prev, activeStopIndex: clamped };
+    });
   }, []);
 
   // Derived: available destinations = all known locations EXCEPT the detected current city

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 
-export default function TrafficLayer({ activeScene, speedMultiplier }) {
+export default function TrafficLayer({ speedMultiplier }) {
   const [activeVehicle, setActiveVehicle] = useState(null);
 
   useEffect(() => {

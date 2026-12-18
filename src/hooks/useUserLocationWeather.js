@@ -51,7 +51,7 @@ export function useUserLocationWeather() {
             });
           }
         }
-      } catch (err) {
+      } catch {
         if (isMounted) {
           setLocationState({
             status: 'ACTIVE',
@@ -97,7 +97,7 @@ export function useUserLocationWeather() {
         } else {
           if (isMounted) setWeatherState({ status: 'UNAVAILABLE', temp: null, condition: 'WEATHER UNAVAILABLE', code: null });
         }
-      } catch (wErr) {
+      } catch {
         if (isMounted) setWeatherState({ status: 'UNAVAILABLE', temp: null, condition: 'WEATHER UNAVAILABLE', code: null });
       }
     };

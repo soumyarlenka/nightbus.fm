@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Music2, ExternalLink, Play } from 'lucide-react';
 import { PLAYLIST_INFO } from '../data/music';
@@ -7,12 +7,19 @@ export default function YouTubePlaylistDrawer({
   isOpen,
   onClose,
   playlist = [],
-  currentTrackIndex = 0,
+  currentTrackIndex = null,
   isPlaying = false,
-  currentTime = 0,
-  onSeek,
   onSelectTrack
 }) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -125,6 +132,11 @@ export default function YouTubePlaylistDrawer({
                         >
                           {track.title}
                         </span>
+                        {track.artist && (
+                          <span className="font-sans text-[11px] text-slate-400 truncate leading-tight mt-0.5">
+                            {track.artist}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -143,6 +155,12 @@ export default function YouTubePlaylistDrawer({
                       )}
 
                       <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onSelectTrack(idx);
+                          onClose();
+                        }}
                         aria-label={`Play ${track.title}`}
                         className={`p-1.5 rounded-full transition-colors ${
                           isActive

@@ -7,7 +7,7 @@ export default function SceneManager({ mousePos, onLightSweep, onSceneChange }) 
   const [nextSceneIndex, setNextSceneIndex] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [speedMultiplier, setSpeedMultiplier] = useState(1.0);
-  const [travelState, setTravelState] = useState('CRUISING'); // CRUISING, DECELERATING, STOPPED, ACCELERATING
+  const speedMultiplierRef = useRef(1.0);
   const phaseTimerRef = useRef(null);
 
   const activeScene = SCENES[currentSceneIndex];
@@ -37,25 +37,29 @@ export default function SceneManager({ mousePos, onLightSweep, onSceneChange }) 
 
   // Travel Acceleration / Stop Cycle Loop
   useEffect(() => {
+    let cancelled = false;
+    let stepTimer = null;
     let currentStep = 0;
     const steps = [
-      { name: 'CRUISING', duration: 18000, targetSpeed: 1.0 },
-      { name: 'DECELERATING', duration: 4500, targetSpeed: 0.2 },
-      { name: 'STOPPED', duration: 3500, targetSpeed: 0.0 },
-      { name: 'ACCELERATING', duration: 5500, targetSpeed: 1.0 }
+      { duration: 18000, targetSpeed: 1.0 },
+      { duration: 4500, targetSpeed: 0.2 },
+      { duration: 3500, targetSpeed: 0.0 },
+      { duration: 5500, targetSpeed: 1.0 }
     ];
 
     const cycleTravel = () => {
+      if (cancelled) return;
       const step = steps[currentStep];
-      setTravelState(step.name);
 
       let start = null;
-      const initialSpeed = speedMultiplier;
+      const initialSpeed = speedMultiplierRef.current;
       const animateSpeed = (timestamp) => {
+        if (cancelled) return;
         if (!start) start = timestamp;
         const elapsed = timestamp - start;
         const progress = Math.min(1, elapsed / (step.duration * 0.8));
         const currentSpd = initialSpeed + (step.targetSpeed - initialSpeed) * progress;
+        speedMultiplierRef.current = currentSpd;
         setSpeedMultiplier(currentSpd);
 
         if (progress < 1) {
@@ -64,17 +68,16 @@ export default function SceneManager({ mousePos, onLightSweep, onSceneChange }) 
       };
       phaseTimerRef.current = requestAnimationFrame(animateSpeed);
 
-      const timer = setTimeout(() => {
+      stepTimer = setTimeout(() => {
         currentStep = (currentStep + 1) % steps.length;
         cycleTravel();
       }, step.duration);
-
-      return () => clearTimeout(timer);
     };
 
-    const cleanup = cycleTravel();
+    cycleTravel();
     return () => {
-      if (cleanup) cleanup();
+      cancelled = true;
+      if (stepTimer) clearTimeout(stepTimer);
       cancelAnimationFrame(phaseTimerRef.current);
     };
   }, []);

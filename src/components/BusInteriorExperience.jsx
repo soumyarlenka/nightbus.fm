@@ -1,9 +1,15 @@
 import React, { useRef, useEffect, useState, useMemo } from 'react';
 import { SCENES } from '../data/scenes';
 
+const CROSSFADE_LEAD_SECONDS = 1.8;
+const CROSSFADE_DURATION_MS = 1600;
+
 export default function BusInteriorExperience({ onSceneChange }) {
   const videoRefA = useRef(null);
   const videoRefB = useRef(null);
+  const activeRef = useRef('A');
+  const isSwitchingRef = useRef(false);
+  const fadeCleanupRef = useRef(null);
 
   const [activeVideo, setActiveVideo] = useState('A'); // 'A' or 'B'
   const [sceneIndex, setSceneIndex] = useState(0);
@@ -25,34 +31,73 @@ export default function BusInteriorExperience({ onSceneChange }) {
     }
   }, [currentScene, onSceneChange]);
 
-  // Autoplay setup on load
+  // Start only the primary video on mount so both decoders do not run in lockstep
   useEffect(() => {
-    if (videoRefA.current) videoRefA.current.play().catch(() => {});
-    if (videoRefB.current) videoRefB.current.play().catch(() => {});
+    const vidA = videoRefA.current;
+    const vidB = videoRefB.current;
+
+    if (vidA) {
+      vidA.currentTime = 0;
+      vidA.play().catch(() => {});
+    }
+    if (vidB) {
+      vidB.pause();
+      vidB.currentTime = 0;
+    }
+
+    return () => {
+      if (fadeCleanupRef.current) clearTimeout(fadeCleanupRef.current);
+    };
   }, []);
 
-  // Continuous seamless dual-video crossfade loop monitor
+  // Single-trigger seamless dual-video crossfade loop monitor
   useEffect(() => {
-    const checkInterval = setInterval(() => {
-      const currentVid = activeVideo === 'A' ? videoRefA.current : videoRefB.current;
-      const nextVid = activeVideo === 'A' ? videoRefB.current : videoRefA.current;
+    const triggerCrossfade = () => {
+      if (isSwitchingRef.current) return;
 
-      if (currentVid && nextVid && currentVid.duration > 0) {
-        const timeRemaining = currentVid.duration - currentVid.currentTime;
+      const currentKey = activeRef.current;
+      const nextKey = currentKey === 'A' ? 'B' : 'A';
+      const currentVid = currentKey === 'A' ? videoRefA.current : videoRefB.current;
+      const nextVid = nextKey === 'A' ? videoRefA.current : videoRefB.current;
 
-        // When active video reaches the last 2 seconds, trigger seamless 1.5s crossfade to next video
-        if (timeRemaining <= 2.0 && timeRemaining > 0.1) {
-          if (nextVid.paused || nextVid.currentTime > 1.5) {
-            nextVid.currentTime = 0;
-            nextVid.play().catch(() => {});
-          }
-          setActiveVideo((prev) => (prev === 'A' ? 'B' : 'A'));
+      if (!currentVid || !nextVid) return;
+
+      isSwitchingRef.current = true;
+      nextVid.currentTime = 0;
+      nextVid.play().catch(() => {});
+
+      activeRef.current = nextKey;
+      setActiveVideo(nextKey);
+
+      if (fadeCleanupRef.current) clearTimeout(fadeCleanupRef.current);
+      fadeCleanupRef.current = setTimeout(() => {
+        if (currentVid && activeRef.current !== currentKey) {
+          currentVid.pause();
         }
+        isSwitchingRef.current = false;
+      }, CROSSFADE_DURATION_MS + 150);
+    };
+
+    const checkInterval = setInterval(() => {
+      if (isSwitchingRef.current) return;
+
+      const currentVid = activeRef.current === 'A' ? videoRefA.current : videoRefB.current;
+      if (!currentVid || !currentVid.duration || Number.isNaN(currentVid.duration)) return;
+
+      const timeRemaining = currentVid.duration - currentVid.currentTime;
+      if (timeRemaining <= CROSSFADE_LEAD_SECONDS || currentVid.ended) {
+        triggerCrossfade();
       }
-    }, 400);
+    }, 200);
 
     return () => clearInterval(checkInterval);
-  }, [activeVideo]);
+  }, []);
+
+  const videoBaseStyle = {
+    filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
+    imageRendering: 'high-quality',
+    transitionDuration: `${CROSSFADE_DURATION_MS}ms`
+  };
 
   return (
     <div className="fixed inset-0 z-0 overflow-hidden bg-[#020408] select-none pointer-events-none w-full h-full">
@@ -63,14 +108,12 @@ export default function BusInteriorExperience({ onSceneChange }) {
         {/* VIDEO A */}
         <video
           ref={videoRefA}
-          autoPlay
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity ease-in-out"
           style={{
-            filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
-            imageRendering: 'high-quality',
+            ...videoBaseStyle,
             opacity: activeVideo === 'A' ? 1 : 0
           }}
         >
@@ -80,14 +123,12 @@ export default function BusInteriorExperience({ onSceneChange }) {
         {/* VIDEO B */}
         <video
           ref={videoRefB}
-          autoPlay
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity ease-in-out"
           style={{
-            filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
-            imageRendering: 'high-quality',
+            ...videoBaseStyle,
             opacity: activeVideo === 'B' ? 1 : 0
           }}
         >
@@ -104,7 +145,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
         }}
       />
 
-      {/* Subtle Micro-Suspension Keyframes & Crossfade Transition */}
+      {/* Subtle Micro-Suspension Keyframes */}
       <style>{`
         @keyframes bus-suspension {
           0%, 100% {
@@ -123,8 +164,10 @@ export default function BusInteriorExperience({ onSceneChange }) {
         .animate-bus-suspension {
           animation: bus-suspension 4s ease-in-out infinite;
         }
-        .duration-1500 {
-          transition-duration: 1500ms;
+        @media (prefers-reduced-motion: reduce) {
+          .animate-bus-suspension {
+            animation: none;
+          }
         }
       `}</style>
 

@@ -1,15 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, Navigation, Compass, AlertCircle, Info } from 'lucide-react';
 import { KNOWN_LOCATIONS } from '../data/routes';
 
-// Format km
-function fmtKm(km) {
-  if (km == null) return null;
-  return `${km} km`;
-}
-
-// Format minutes to "Xhr Ymin" string
+// Format minutes to "X hr Y min" string
 function fmtDuration(min) {
   if (min == null) return null;
   if (min < 60) return `${min} min`;
@@ -22,7 +16,7 @@ export default function Playlist({
   isOpen,
   onClose,
   routeState,
-  allDestinations,
+  allDestinations = [],
   onFindRoute,
   onFindRouteManually,
   onResetRoute,
@@ -30,8 +24,6 @@ export default function Playlist({
 }) {
   const {
     locationStatus,
-    detectedCityDisplay,
-    detectedCountry,
     routeStatus,
     origin,
     originDisplay,
@@ -43,20 +35,32 @@ export default function Playlist({
     durationMin,
   } = routeState || {};
 
-  const [pendingDest, setPendingDest] = useState(destination || allDestinations?.[0] || '');
+  const [pendingDest, setPendingDest] = useState(destination || allDestinations[0] || '');
   const [manualOrigin, setManualOrigin] = useState('');
   const [showManualPicker, setShowManualPicker] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (destination) {
+      setPendingDest(destination);
+    } else if (allDestinations.length > 0 && !allDestinations.includes(pendingDest)) {
+      setPendingDest(allDestinations[0]);
+    }
+  }, [destination, allDestinations, pendingDest]);
 
   const isLoading = routeStatus === 'CALCULATING';
   const isGPSDenied = locationStatus === 'DENIED';
   const isReady = routeStatus === 'READY';
   const isSelectingDest = routeStatus === 'IDLE';
   const isError = routeStatus === 'ERROR';
-
-  const routeLabel =
-    isReady && origin && destination
-      ? `${originDisplay || origin} → ${destination}`
-      : 'SELECT DESTINATION';
 
   return (
     <AnimatePresence>
@@ -164,7 +168,7 @@ export default function Playlist({
               <div className="flex-1 flex flex-col items-center justify-center space-y-3 p-6 text-center">
                 <Compass size={32} className="text-[#F5B800] animate-spin" />
                 <span className="font-mono text-xs text-[#F5B800] tracking-widest uppercase">
-                  {status === 'LOCATING' ? 'DETECTING YOUR LOCATION...' : 'CALCULATING ROUTE...'}
+                  {locationStatus === 'DETECTING' ? 'DETECTING YOUR LOCATION...' : 'CALCULATING ROUTE...'}
                 </span>
                 <p className="font-sans text-xs text-[#94A3B8]">
                   Using your real GPS coordinates
@@ -189,7 +193,8 @@ export default function Playlist({
                   <div className="w-full space-y-2">
                     <button
                       onClick={() => onFindRoute(pendingDest)}
-                      className="w-full py-2.5 rounded-[12px] bg-[#F5B800] text-slate-950 font-mono text-xs font-bold uppercase hover:bg-amber-400 transition-colors"
+                      disabled={!pendingDest}
+                      className="w-full py-2.5 rounded-[12px] bg-[#F5B800] text-slate-950 font-mono text-xs font-bold uppercase hover:bg-amber-400 transition-colors disabled:opacity-40"
                     >
                       TRY AGAIN
                     </button>
@@ -208,7 +213,14 @@ export default function Playlist({
                       </label>
                       <select
                         value={manualOrigin}
-                        onChange={(e) => setManualOrigin(e.target.value)}
+                        onChange={(e) => {
+                          const nextOrigin = e.target.value;
+                          setManualOrigin(nextOrigin);
+                          if (pendingDest === nextOrigin) {
+                            const fallback = allDestinations.find((d) => d !== nextOrigin) || Object.keys(KNOWN_LOCATIONS).find((d) => d !== nextOrigin) || '';
+                            setPendingDest(fallback);
+                          }
+                        }}
                         className="w-full bg-slate-950 border border-slate-700 text-[#F1F5F9] rounded-[10px] px-3 py-2 font-mono text-xs uppercase focus:outline-none cursor-pointer"
                       >
                         <option value="">Select your city...</option>
@@ -226,14 +238,16 @@ export default function Playlist({
                         onChange={(e) => setPendingDest(e.target.value)}
                         className="w-full bg-slate-950 border border-slate-700 text-[#F1F5F9] rounded-[10px] px-3 py-2 font-mono text-xs uppercase focus:outline-none cursor-pointer"
                       >
-                        {allDestinations.map((d) => (
-                          <option key={d} value={d}>{d}</option>
-                        ))}
+                        {Object.keys(KNOWN_LOCATIONS)
+                          .filter((d) => d !== manualOrigin)
+                          .map((d) => (
+                            <option key={d} value={d}>{d}</option>
+                          ))}
                       </select>
                     </div>
                     <button
                       onClick={() => { onFindRouteManually(manualOrigin, pendingDest); setShowManualPicker(false); }}
-                      disabled={!manualOrigin}
+                      disabled={!manualOrigin || !pendingDest || manualOrigin === pendingDest}
                       className="w-full py-2.5 rounded-[12px] bg-[#F5B800] text-slate-950 font-mono text-xs font-bold uppercase hover:bg-amber-400 transition-colors disabled:opacity-40"
                     >
                       FIND MY ROUTE

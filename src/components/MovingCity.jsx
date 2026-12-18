@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 
-export default function MovingCity({ activeScene, travelState = 'CRUISING', onLightSweep }) {
+export default function MovingCity({ travelState = 'CRUISING', onLightSweep }) {
   const videoRef = useRef(null);
 
   // Playback rate adjustments based on bus physics (Cruising, Accelerating, Braking)
@@ -22,7 +22,7 @@ export default function MovingCity({ activeScene, travelState = 'CRUISING', onLi
           videoRef.current.playbackRate = 1.0;
           break;
       }
-    } catch (e) {
+    } catch {
       // Ignore playbackRate unsupported errors
     }
   }, [travelState]);
