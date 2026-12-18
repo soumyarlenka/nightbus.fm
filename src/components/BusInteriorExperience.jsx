@@ -67,7 +67,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity duration-1500"
           style={{
             filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
             imageRendering: 'high-quality',
@@ -84,7 +84,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center scale-[1.24] sm:scale-[1.12] md:scale-100 block z-0 pointer-events-none select-none transition-opacity duration-1500"
           style={{
             filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
             imageRendering: 'high-quality',
@@ -100,7 +100,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
       <div
         className="fixed inset-0 pointer-events-none z-5"
         style={{
-          background: 'linear-gradient(rgba(2, 7, 15, 0.42), rgba(2, 7, 15, 0.55))'
+          background: 'linear-gradient(180deg, rgba(2, 7, 15, 0.72) 0%, rgba(2, 7, 15, 0.30) 22%, rgba(2, 7, 15, 0.34) 72%, rgba(2, 7, 15, 0.82) 100%)'
         }}
       />
 

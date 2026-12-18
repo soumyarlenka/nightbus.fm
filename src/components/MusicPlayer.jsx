@@ -46,11 +46,11 @@ export default function MusicPlayer({
 
   return (
     <main
-      className="fixed left-3 right-3 bottom-[74px] md:left-auto md:right-6 md:bottom-24 md:w-[370px] z-30 pointer-events-auto select-none transition-all duration-300 animate-player-entry"
+      className="fixed left-3 right-3 bottom-[96px] md:left-auto md:right-6 md:bottom-24 md:w-[370px] z-30 pointer-events-auto select-none transition-all duration-300 animate-player-entry"
     >
-      {/* 10-15% COMPACT COMPACT DELUXE BUS MUSIC PLAYER CONTAINER (58px height) */}
+      {/* COMPACT DELUXE BUS MUSIC PLAYER CONTAINER */}
       <div
-        className="w-full h-[58px] px-3 py-1.5 rounded-[14px] border border-[rgba(255,190,0,0.18)] shadow-[0_15px_45px_rgba(0,0,0,0.55)] flex items-center justify-between transition-all duration-200 hover:brightness-105 hover:border-amber-500/35 relative group overflow-hidden"
+        className="w-full min-h-[60px] px-3 py-2 rounded-[14px] border border-[rgba(255,190,0,0.18)] shadow-[0_15px_45px_rgba(0,0,0,0.55)] flex items-center justify-between transition-all duration-200 hover:brightness-105 hover:border-amber-500/35 relative group overflow-hidden"
         style={{
           backgroundColor: 'rgba(5, 9, 16, 0.94)',
           backdropFilter: 'blur(18px)',
@@ -132,22 +132,22 @@ export default function MusicPlayer({
                 transition={{ duration: 0.25, ease: 'easeOut' }}
                 className="flex flex-col justify-center min-w-0 text-left overflow-hidden"
               >
-                <div className="flex items-center space-x-1 min-w-0">
+                <div className="flex items-center space-x-1.5 min-w-0">
                   {/* Status Indicator Badge */}
                   {currentTrack && (
                     <span
-                      className={`inline-flex items-center space-x-1 px-1 py-0.5 rounded-[4px] font-mono text-[7px] font-extrabold uppercase tracking-wider shrink-0 ${
+                      className={`inline-flex items-center sm:space-x-1 p-1 sm:px-1 sm:py-0.5 rounded-[4px] font-mono text-[7px] font-extrabold uppercase tracking-wider shrink-0 ${
                         isPlaying
                           ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.3)]'
                           : 'bg-amber-500/15 border border-amber-500/40 text-amber-400'
                       }`}
                     >
                       <span
-                        className={`w-1 h-1 rounded-full shrink-0 ${
+                        className={`w-1.5 h-1.5 sm:w-1 sm:h-1 rounded-full shrink-0 ${
                           isPlaying ? 'bg-emerald-400 animate-ping' : 'bg-amber-400'
                         }`}
                       />
-                      <span>{isPlaying ? 'PLAYING' : 'PAUSED'}</span>
+                      <span className="hidden sm:inline">{isPlaying ? 'PLAYING' : 'PAUSED'}</span>
                     </span>
                   )}
 

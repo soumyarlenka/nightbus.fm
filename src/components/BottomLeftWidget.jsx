@@ -8,7 +8,7 @@ export default function BottomLeftWidget({ locationState }) {
     <div className="fixed bottom-3 left-3 md:bottom-4 md:left-6 z-30 pointer-events-auto select-none transition-all duration-500">
       {/* Compact Minimal Location Card */}
       <div
-        className="px-3 py-2 md:px-3.5 md:py-2.5 rounded-[14px] border border-slate-400/16 shadow-[0_10px_32px_rgba(0,0,0,0.85)] backdrop-blur-md flex items-center space-x-2 md:space-x-2.5 transition-all duration-300 hover:border-amber-500/30 group max-w-[52vw] md:max-w-[210px]"
+        className="min-h-[48px] px-3 py-2 md:px-3.5 md:py-2.5 rounded-[14px] border border-slate-400/16 shadow-[0_10px_32px_rgba(0,0,0,0.85)] backdrop-blur-md flex items-center space-x-2 md:space-x-2.5 transition-all duration-300 hover:border-amber-500/30 group max-w-[52vw] md:max-w-[210px]"
         style={{
           backgroundColor: 'rgba(3, 7, 18, 0.78)',
           backdropFilter: 'blur(16px)',
