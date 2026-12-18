@@ -69,20 +69,20 @@ export default function RouteSelector({
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="fixed bottom-2 sm:bottom-3 inset-x-0 z-30 flex justify-center pointer-events-none px-4"
+        className="fixed bottom-[142px] md:bottom-3 inset-x-0 z-30 flex justify-center pointer-events-none px-3 sm:px-4"
       >
         <div
-          className="pointer-events-auto px-4 py-2 rounded-full border border-amber-500/35 shadow-[0_8px_32px_rgba(0,0,0,0.85)] flex items-center space-x-3"
+          className="pointer-events-auto max-w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-full border border-amber-500/35 shadow-[0_8px_32px_rgba(0,0,0,0.85)] flex items-center space-x-2 sm:space-x-3"
           style={DARK_GLASS}
         >
-          <CheckCircle2 size={15} className="text-[#F5B800] shrink-0" />
+          <CheckCircle2 size={14} className="text-[#F5B800] shrink-0" />
 
-          <div className="flex items-center space-x-2 font-mono text-xs">
-            <span className="text-[#F5B800] font-bold uppercase tracking-wider">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 font-mono text-[11px] sm:text-xs min-w-0">
+            <span className="text-[#F5B800] font-bold uppercase tracking-wider truncate max-w-[110px] sm:max-w-none">
               {originDisplay || origin || 'YOUR LOCATION'}
             </span>
-            <span className="text-amber-500/80 font-sans font-bold">→</span>
-            <span className="text-[#F1F5F9] font-bold uppercase tracking-wider">
+            <span className="text-amber-500/80 font-sans font-bold shrink-0">→</span>
+            <span className="text-[#F1F5F9] font-bold uppercase tracking-wider truncate max-w-[110px] sm:max-w-none">
               {destination}
             </span>
           </div>
@@ -114,7 +114,7 @@ export default function RouteSelector({
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="fixed bottom-3 md:bottom-5 inset-x-0 z-30 flex justify-center pointer-events-none px-4"
+        className="fixed bottom-[142px] md:bottom-5 inset-x-0 z-30 flex justify-center pointer-events-none px-3 sm:px-4"
       >
         <div
           className="pointer-events-auto px-4 py-2 rounded-full border border-amber-500/30 shadow-[0_8px_32px_rgba(0,0,0,0.85)] flex items-center space-x-2.5"
@@ -135,10 +135,10 @@ export default function RouteSelector({
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="fixed bottom-[72px] md:bottom-[80px] inset-x-0 z-30 flex justify-center pointer-events-none px-4"
+        className="fixed bottom-[142px] md:bottom-[80px] inset-x-0 z-30 flex justify-center pointer-events-none px-3 sm:px-4"
       >
         <div
-          className="pointer-events-auto w-full max-w-[340px] p-4 rounded-[18px] border border-amber-500/25 shadow-[0_16px_48px_rgba(0,0,0,0.85)] space-y-3.5"
+          className="pointer-events-auto w-full max-w-[360px] md:max-w-[340px] max-h-[calc(100dvh-230px)] overflow-y-auto p-3.5 sm:p-4 rounded-[16px] sm:rounded-[18px] border border-amber-500/25 shadow-[0_16px_48px_rgba(0,0,0,0.85)] space-y-3 sm:space-y-3.5"
           style={DARK_GLASS}
         >
           <div className="flex items-center space-x-2">
@@ -228,10 +228,10 @@ export default function RouteSelector({
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 14 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="fixed bottom-[72px] md:bottom-[80px] inset-x-0 z-30 flex justify-center pointer-events-none px-4"
+        className="fixed bottom-[142px] md:bottom-[80px] inset-x-0 z-30 flex justify-center pointer-events-none px-3 sm:px-4"
       >
         <div
-          className="pointer-events-auto w-full max-w-[340px] p-4 rounded-[18px] border border-amber-500/22 shadow-[0_16px_48px_rgba(0,0,0,0.85)] space-y-3.5"
+          className="pointer-events-auto w-full max-w-[360px] md:max-w-[340px] max-h-[calc(100dvh-230px)] overflow-y-auto p-3.5 sm:p-4 rounded-[16px] sm:rounded-[18px] border border-amber-500/22 shadow-[0_16px_48px_rgba(0,0,0,0.85)] space-y-2.5 sm:space-y-3.5"
           style={DARK_GLASS}
         >
           {/* ── ROUTE ERROR NOTICE (e.g. Same Source/Destination) ── */}

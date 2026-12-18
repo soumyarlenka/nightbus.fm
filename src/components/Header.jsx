@@ -24,16 +24,16 @@ export default function Header({ isStopsOpen, setIsStopsOpen, isMuted, toggleMut
 
   return (
     // Layer z-30: Header navigation & location indicator matching reference image
-    <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-5 py-4 md:px-10 md:py-6 select-none pointer-events-auto">
+    <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between gap-2 px-3.5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 sm:px-6 sm:py-4 md:px-10 md:py-6 select-none pointer-events-auto">
       {/* Top Left: Brand logo & Route tag */}
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
         <div className="flex items-center space-x-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)] animate-pulse" />
-          <span className="font-mono text-sm md:text-base font-bold tracking-wider text-slate-100 uppercase">
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)] animate-pulse shrink-0" />
+          <span className="font-mono text-xs sm:text-sm md:text-base font-bold tracking-wider text-slate-100 uppercase whitespace-nowrap">
             DELUXE BUS
           </span>
         </div>
-        <span className="font-mono text-[9px] md:text-[10px] tracking-widest text-slate-400 uppercase px-2.5 py-0.5 bg-slate-950/60 border border-slate-800/80 rounded-md backdrop-blur">
+        <span className="hidden sm:inline-block font-mono text-[9px] md:text-[10px] tracking-widest text-slate-400 uppercase px-2.5 py-0.5 bg-slate-950/60 border border-slate-800/80 rounded-md backdrop-blur whitespace-nowrap">
           ROUTE 07
         </span>
       </div>
@@ -48,31 +48,31 @@ export default function Header({ isStopsOpen, setIsStopsOpen, isMuted, toggleMut
       </div>
 
       {/* Top Right: Clock, Volume, STOPS */}
-      <div className="flex items-center space-x-4 md:space-x-6">
+      <div className="flex items-center space-x-2.5 sm:space-x-4 md:space-x-6 shrink-0">
         {/* Real-time Clock */}
-        <div className="font-mono text-xs md:text-sm tracking-widest text-slate-300">
+        <div className="font-mono text-[11px] sm:text-xs md:text-sm tracking-wider sm:tracking-widest text-slate-300 whitespace-nowrap tabular-nums">
           {timeString || '02:48:16 am'}
         </div>
 
         {/* Volume icon */}
         <button
           onClick={toggleMute}
-          className="p-1.5 text-slate-300 hover:text-slate-100 transition-colors focus:outline-none"
+          className="p-1.5 text-slate-300 hover:text-slate-100 transition-colors focus:outline-none shrink-0"
           title={isMuted ? "Unmute" : "Mute"}
           aria-label="Toggle mute"
         >
-          {isMuted ? <VolumeX size={18} className="text-amber-400" /> : <Volume2 size={18} />}
+          {isMuted ? <VolumeX size={17} className="text-amber-400" /> : <Volume2 size={17} />}
         </button>
 
         {/* STOPS drawer toggle */}
         <button
           onClick={() => setIsStopsOpen(!isStopsOpen)}
-          className={`flex items-center space-x-2 font-mono text-xs font-medium tracking-widest uppercase transition-all duration-200 focus:outline-none ${
+          className={`flex items-center space-x-1.5 sm:space-x-2 font-mono text-[11px] sm:text-xs font-medium tracking-wider sm:tracking-widest uppercase transition-all duration-200 focus:outline-none whitespace-nowrap shrink-0 ${
             isStopsOpen ? 'text-amber-400' : 'text-slate-300 hover:text-white'
           }`}
           aria-label="Toggle stops drawer"
         >
-          <List size={16} />
+          <List size={15} />
           <span>STOPS</span>
         </button>
       </div>

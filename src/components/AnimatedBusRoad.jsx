@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function AnimatedBusRoad() {
   return (
-    <div className="fixed bottom-[44px] sm:bottom-[50px] inset-x-0 z-25 flex items-center justify-center pointer-events-none select-none px-4 sm:px-8">
+    <div className="fixed bottom-[62px] md:bottom-[50px] inset-x-0 z-25 flex items-center justify-center pointer-events-none select-none px-4 sm:px-8">
       {/* Container spanning the road line width without any vertical lines */}
       <div className="relative w-full max-w-[880px] md:max-w-[1040px] lg:max-w-[1180px] h-[32px] overflow-visible">
         {/* Clean Asphalt Road Ground Line (No vertical decorative lines) */}

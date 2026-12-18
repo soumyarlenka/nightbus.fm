@@ -67,7 +67,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-[100vw] h-[100vh] min-w-[100vw] min-h-[100vh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
           style={{
             filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
             imageRendering: 'high-quality',
@@ -84,7 +84,7 @@ export default function BusInteriorExperience({ onSceneChange }) {
           muted
           playsInline
           preload="auto"
-          className="fixed inset-0 w-[100vw] h-[100vh] min-w-[100vw] min-h-[100vh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
+          className="fixed inset-0 w-full h-[100dvh] min-w-full min-h-[100dvh] object-cover object-center block z-0 pointer-events-none select-none transition-opacity duration-1500"
           style={{
             filter: 'brightness(0.78) contrast(1.10) saturate(0.92)',
             imageRendering: 'high-quality',

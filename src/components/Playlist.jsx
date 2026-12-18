@@ -77,7 +77,7 @@ export default function Playlist({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] md:w-[450px] border-l border-white/10 p-6 flex flex-col pointer-events-auto shadow-[-12px_0_40px_rgba(0,0,0,0.85)] select-none"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] md:w-[450px] border-l border-white/10 p-4 sm:p-6 flex flex-col pointer-events-auto shadow-[-12px_0_40px_rgba(0,0,0,0.85)] select-none"
             style={{
               backgroundColor: 'rgba(4, 7, 14, 0.96)',
               backdropFilter: 'blur(20px)',
@@ -86,13 +86,13 @@ export default function Playlist({
           >
             {/* ── Header ── */}
             <div className="flex items-center justify-between pb-4 border-b border-amber-500/30 shrink-0">
-              <div>
+              <div className="min-w-0 pr-2">
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[#94A3B8] uppercase block">
                   SCHEDULE & ROUTE
                 </span>
-                <h2 className="font-heading text-base sm:text-lg font-bold text-[#F1F5F9] uppercase tracking-wider mt-0.5 flex items-center space-x-2">
-                  <Navigation size={16} className="text-[#F5B800]" />
-                  <span>{isReady && origin && destination ? `${originDisplay || origin} → ${destination}` : 'SELECT DESTINATION'}</span>
+                <h2 className="font-heading text-base sm:text-lg font-bold text-[#F1F5F9] uppercase tracking-wider mt-0.5 flex items-center space-x-2 min-w-0">
+                  <Navigation size={16} className="text-[#F5B800] shrink-0" />
+                  <span className="truncate">{isReady && origin && destination ? `${originDisplay || origin} → ${destination}` : 'SELECT DESTINATION'}</span>
                 </h2>
               </div>
               <button

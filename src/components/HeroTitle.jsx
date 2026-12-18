@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function HeroTitle() {
   return (
-    <div className="fixed inset-0 z-10 flex flex-col items-center justify-center pointer-events-none select-none px-4">
+    <div className="fixed inset-0 z-10 flex flex-col items-center justify-start pt-[72px] sm:pt-[84px] md:justify-center md:pt-0 pointer-events-none select-none px-4">
       {/* Centered Large Devanagari Hindi Title with English Subtitle */}
       <motion.div
         animate={{ y: [0, -6, 0] }}
@@ -23,12 +23,12 @@ export default function HeroTitle() {
           }}
         >
           {/* Line 1: डीलक्स */}
-          <h1 className="text-[clamp(52px,16vw,90px)] sm:text-[clamp(65px,11vw,110px)] md:text-[clamp(80px,9vw,150px)]">
+          <h1 className="text-[clamp(46px,13vw,68px)] sm:text-[clamp(62px,11vw,104px)] md:text-[clamp(80px,9vw,150px)]">
             डीलक्स
           </h1>
 
           {/* Line 2: बस */}
-          <h1 className="text-[clamp(52px,16vw,90px)] sm:text-[clamp(65px,11vw,110px)] md:text-[clamp(80px,9vw,150px)] mt-1">
+          <h1 className="text-[clamp(46px,13vw,68px)] sm:text-[clamp(62px,11vw,104px)] md:text-[clamp(80px,9vw,150px)] mt-1">
             बस
           </h1>
         </motion.div>
@@ -38,7 +38,7 @@ export default function HeroTitle() {
           initial={{ opacity: 0, filter: 'blur(4px)', y: 15 }}
           animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
           transition={{ duration: 1.0, delay: 0.35, ease: 'easeOut' }}
-          className="text-[11px] sm:text-xs md:text-sm tracking-[0.35em] uppercase text-[#F5F0E6]/75 mt-5 sm:mt-6 drop-shadow-md font-medium font-mono"
+          className="text-[9.5px] sm:text-xs md:text-sm tracking-[0.22em] sm:tracking-[0.35em] uppercase text-[#F5F0E6]/75 mt-3 sm:mt-5 md:mt-6 drop-shadow-md font-medium font-mono"
         >
           DELUXE BUS &bull; NIGHT ROUTE &bull; OPEN ALL HOURS
         </motion.p>

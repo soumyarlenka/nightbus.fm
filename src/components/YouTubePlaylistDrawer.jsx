@@ -32,7 +32,7 @@ export default function YouTubePlaylistDrawer({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] md:w-[450px] border-l border-amber-500/20 p-6 flex flex-col pointer-events-auto shadow-[-12px_0_40px_rgba(0,0,0,0.85)] select-none"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full sm:w-[420px] md:w-[450px] border-l border-amber-500/20 p-4 sm:p-6 flex flex-col pointer-events-auto shadow-[-12px_0_40px_rgba(0,0,0,0.85)] select-none"
             style={{
               backgroundColor: 'rgba(4, 8, 16, 0.96)',
               backdropFilter: 'blur(20px)',
@@ -87,7 +87,7 @@ export default function YouTubePlaylistDrawer({
             </div>
 
             {/* Tracks List (100% Full Un-sliced Playable Track Cards) */}
-            <div className="flex-1 max-h-[60vh] sm:max-h-[68vh] overflow-y-auto py-2 pr-2 space-y-2.5 custom-scrollbar">
+            <div className="flex-1 min-h-0 overflow-y-auto py-2 pr-1 sm:pr-2 space-y-2.5 custom-scrollbar">
               {playlist.map((track, idx) => {
                 const isActive = idx === currentTrackIndex;
                 const isCurrentPlaying = isActive && isPlaying;

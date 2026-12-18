@@ -46,10 +46,7 @@ export default function MusicPlayer({
 
   return (
     <main
-      className="fixed right-3 sm:right-6 bottom-20 sm:bottom-24 z-50 pointer-events-auto select-none transition-all duration-300 animate-player-entry"
-      style={{
-        width: 'min(370px, calc(100vw - 24px))',
-      }}
+      className="fixed left-3 right-3 bottom-[74px] md:left-auto md:right-6 md:bottom-24 md:w-[370px] z-30 pointer-events-auto select-none transition-all duration-300 animate-player-entry"
     >
       {/* 10-15% COMPACT COMPACT DELUXE BUS MUSIC PLAYER CONTAINER (58px height) */}
       <div
@@ -115,7 +112,7 @@ export default function MusicPlayer({
         {/* LEFT SECTION: ALBUM ARTWORK & TRACK INFO WITH SMOOTH FADE/SLIDE */}
         <div
           onClick={onTogglePlaylist}
-          className="flex items-center space-x-2.5 min-w-0 max-w-[150px] sm:max-w-[180px] shrink-0 mt-0.5 cursor-pointer group/info z-10"
+          className="flex items-center space-x-2.5 flex-1 min-w-0 pr-2 mt-0.5 cursor-pointer group/info z-10"
           title="Click to view playlist"
         >
           {/* 38x38px Album Art with Smooth Scale & Opacity Transition */}
